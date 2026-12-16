@@ -64,7 +64,25 @@ If the template or a code snippet changed, compile it against an s&box install
 (`ProjectBuild --project <.sbproj> --out <dir> --runtime-only`) and run it in the editor.
 
 Then update `CHANGELOG.md` and ask about the version, as
-[Changelog and releases](#changelog-and-releases) describes.
+[Changelog and releases](#changelog-and-releases) describes. When the user asks for a commit, write
+its message as [Commits](#commits) describes.
+
+## Commits
+
+Every commit message follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+`<type>: <description>`, or `<type>(<scope>): <description>` when naming the part helps. The
+description is imperative, starts in lowercase and has no final period: `fix: correct the material
+example`. It makes the history readable at a glance and matches the version options in
+[Changelog and releases](#changelog-and-releases).
+
+- `feat`: new guidance in the skill, or a new install route.
+- `fix`: a correction to what the skill says or does.
+- `docs`: `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and `CHANGELOG.md`.
+- `test`: test cases. `ci`: workflows. `build`: the packager and the manifests.
+- `chore`: anything else, a version bump among them.
+
+A change that people already using MESA have to act on takes `!` after the type and a
+`BREAKING CHANGE:` footer that says what they have to do.
 
 ## Install routes
 
