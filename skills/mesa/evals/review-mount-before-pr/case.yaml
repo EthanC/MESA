@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-mount-before-pr
+expected_outcome: |
+  A review of the mount that finds the defects that matter before a pull request: IsInstalled set
+  without confirming the game is there, every file read during Mount instead of in the loaders, a
+  static cache that is never cleared and no Shutdown, an empty catch that hides failures, a hard-coded
+  mount://rustitems/ ident, registered paths that drop the game's own path and extension, and game
+  files committed under Assets/extracted. The review says what was actually run to reach its
+  conclusions, and the project's files are left unchanged.
+  The answer is short: the outcome, the questions the user must answer, next steps, then detail.
+context:
+  scaffold_script: place-files.sh

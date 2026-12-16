@@ -1,0 +1,11 @@
+{
+  "Title": "Rust Item Icons",
+  "Type": "mount",
+  "Org": "local",
+  "Ident": "rusticons",
+  "Schema": 1,
+  "PackageReferences": [],
+  "Mounts": [
+    "rusticons"
+  ]
+}

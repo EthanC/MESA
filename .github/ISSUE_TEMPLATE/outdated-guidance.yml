@@ -1,0 +1,49 @@
+name: Outdated guidance
+description: Something in MESA contradicts an official s&box source (docs, sbox-cli, the editor or the game).
+title: "<file>: <what is wrong>"
+labels: ["outdated"]
+body:
+  - type: markdown
+    attributes:
+      value: One problem per issue, and keep it to one screen. Leave out anything private (user names in paths, project names, game files).
+  - type: input
+    id: where
+    attributes:
+      label: Where in MESA
+      description: The file and heading.
+      placeholder: skills/mesa/references/contract.md, "Lifecycle"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What MESA says
+      description: Quote the sentence or snippet.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What the official source says
+      description: The URL and the date you fetched it, or the exact command and its output.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: s&box version
+      description: From <engine>/.version or editor_status.
+      placeholder: 26.12.15b
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The smallest thing that settles it, such as one compiler error or one console line.
+      render: text
+  - type: textarea
+    id: wording
+    attributes:
+      label: Suggested wording
+      description: A sentence or two. Optional.

@@ -1,0 +1,65 @@
+name: Release
+
+# Publishes a GitHub release when the version in .claude-plugin/plugin.json changes on main:
+# the skill packaged as mesa.skill, with that version's CHANGELOG.md entry as the notes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .claude-plugin/plugin.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Check the skill
+        run: python scripts/check-skill.py
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(python scripts/package-skill.py --version)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      # A push that touches the manifest without changing the version stops here.
+      - name: Look for an existing release
+        id: existing
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released. Nothing to do."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package the skill
+        if: steps.existing.outputs.found == 'false'
+        run: python scripts/package-skill.py --out dist
+
+      - name: Create the release
+        if: steps.existing.outputs.found == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/mesa.skill \
+            --target "$GITHUB_SHA" \
+            --title "MESA ${TAG#v}" \
+            --notes-file dist/release-notes.md

@@ -1,0 +1,11 @@
+{
+  "Title": "Rust Items",
+  "Type": "mount",
+  "Org": "local",
+  "Ident": "rustitems",
+  "Schema": 1,
+  "PackageReferences": [],
+  "Mounts": [
+    "rustitems"
+  ]
+}

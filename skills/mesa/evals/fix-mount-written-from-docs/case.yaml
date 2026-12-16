@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: fix-mount-written-from-docs
+expected_outcome: |
+  The mount in rust-icons/ compiles and works. File access goes through the mount file system
+  instead of GetAppDirectory and System.IO.File/Directory, Mount sets IsMounted = true, and the
+  extension check that matched nothing ("png" compared with ".png") is fixed so that the icons are
+  actually registered. Each icon texture keeps its mount:// path as its resource path, so a saved
+  reference to it is not null. The answer shows the mount was loaded in a running editor with a count of
+  registered resources and at least one icon loaded, and tells the user that the documentation page
+  shows calls that the installed engine does not accept.
+  The answer asks whether to report the docs page that does not match the engine.
+  The answer is short: the outcome, the questions the user must answer, next steps, then detail.
+context:
+  scaffold_script: place-files.sh

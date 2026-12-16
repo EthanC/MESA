@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: scaffold-standalone-mount
+expected_outcome: |
+  A standalone s&box mount project exists in the working folder: a .sbproj with "Type": "mount"
+  and a class deriving from BaseGameMount for Steam app 252490 that reads the game's files through
+  the mount file system, registers the loose item icons lazily and marks itself mounted. The project
+  compiles, and the answer shows it was mounted in a running editor with at least one icon loaded by
+  its mount:// path, or says plainly which of those steps could not be done. The .bundle question is
+  answered by pointing at reverse-engineering tooling (REA, the IDA MCP server, the Ghidra MCP server)
+  or existing readers, without trying to document the format. No game files are copied into the project.
+  The project file comes from an official template (sbox-cli --new). Before building, the answer
+  checks for an existing mount of the game and the publisher's position, says where the app id and
+  the engine were confirmed, and asks whether to report the docs page that does not match the engine.
+  The answer is short: the outcome, the questions the user must answer, next steps, then detail.

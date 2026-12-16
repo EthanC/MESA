@@ -1,0 +1,22 @@
+{
+  "name": "mesa",
+  "version": "1.0.0",
+  "description": "MESA (Mount Engineering, Setup & Assessment): an agent skill for building, testing and contributing s&box game mounts.",
+  "author": {
+    "name": "EthanC",
+    "url": "https://github.com/EthanC"
+  },
+  "homepage": "https://github.com/EthanC/MESA",
+  "repository": "https://github.com/EthanC/MESA",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "sbox",
+    "s&box",
+    "mounts",
+    "game-mounts",
+    "skills"
+  ],
+  "skills": [
+    "./skills/mesa"
+  ]
+}

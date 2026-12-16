@@ -1,0 +1,11 @@
+{
+  "Title": "Unity",
+  "Type": "mount",
+  "Org": "local",
+  "Ident": "unity",
+  "Schema": 1,
+  "PackageReferences": [],
+  "Mounts": [
+    "rust"
+  ]
+}

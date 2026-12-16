@@ -1,0 +1,22 @@
+{
+  "name": "mesa",
+  "owner": {
+    "name": "EthanC",
+    "url": "https://github.com/EthanC"
+  },
+  "description": "MESA, the s&box game mount skill, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "mesa",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "MESA (Mount Engineering, Setup & Assessment): an agent skill for building, testing and contributing s&box game mounts.",
+      "category": "development",
+      "keywords": [
+        "sbox",
+        "mounts",
+        "skills"
+      ]
+    }
+  ]
+}
